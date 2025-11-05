@@ -1,94 +1,184 @@
-body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f7fa;
+/* --- RESET AND BASE STYLES --- */
+* {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
+    font-family: "Poppins", Arial, sans-serif;
 }
 
+body {
+    background: #f0f2f5;
+    color: #333;
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* --- CONTAINER --- */
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 30px 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* --- HEADINGS --- */
 h2 {
     text-align: center;
-    color: #333;
+    margin-bottom: 25px;
+    font-weight: 600;
+    color: #1d3557;
 }
 
-.container {
-    width: 80%;
-    margin: 0 auto;
-    padding: 20px;
-    background-color: white;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    margin-top: 20px;
-}
-
+/* --- LINKS & BUTTONS --- */
 a {
+    color: #1d3557;
     text-decoration: none;
-    color: #007bff;
+    font-weight: 500;
+    transition: all 0.2s ease;
 }
 
 a:hover {
+    color: #457b9d;
     text-decoration: underline;
 }
 
+.btn {
+    display: inline-block;
+    padding: 10px 18px;
+    background: #1d3557;
+    color: #fff;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease-in-out;
+}
+
+.btn:hover {
+    background: #457b9d;
+}
+
+/* --- TABLE --- */
 table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 20px;
+    margin-top: 25px;
 }
 
-th, td {
-    padding: 10px;
+table th, table td {
     text-align: left;
-    border: 1px solid #ddd;
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
 }
 
-th {
-    background-color: #f1f1f1;
+table th {
+    background: #1d3557;
+    color: #fff;
+    font-weight: 500;
 }
 
-tr:nth-child(even) {
-    background-color: #f9f9f9;
+table tr:nth-child(even) {
+    background: #f8f9fa;
 }
 
-tr:hover {
-    background-color: #f1f1f1;
+table tr:hover {
+    background: #f1f5f9;
 }
 
+/* --- FORM --- */
 form {
-    max-width: 600px;
+    max-width: 500px;
     margin: 0 auto;
-    padding: 20px;
-    background-color: #fff;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
 }
 
-input[type="text"], input[type="email"], input[type="submit"] {
+form label {
+    font-weight: 500;
+    color: #333;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="tel"] {
     width: 100%;
     padding: 10px;
-    margin: 10px 0;
-    border: 1px solid #ddd;
-    border-radius: 4px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    transition: border-color 0.2s ease;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="number"]:focus,
+input[type="tel"]:focus {
+    border-color: #1d3557;
+    outline: none;
 }
 
 input[type="submit"] {
-    background-color: #007bff;
-    color: white;
+    background: #1d3557;
+    color: #fff;
     border: none;
+    border-radius: 6px;
+    padding: 12px;
+    font-size: 15px;
     cursor: pointer;
+    font-weight: 500;
+    transition: background 0.3s ease;
 }
 
 input[type="submit"]:hover {
-    background-color: #0056b3;
+    background: #457b9d;
 }
 
-button {
-    padding: 10px 15px;
-    background-color: #ff4d4d;
-    color: white;
-    border: none;
-    cursor: pointer;
-    border-radius: 4px;
+/* --- ACTION LINKS --- */
+.action-links a {
+    padding: 6px 10px;
+    border-radius: 5px;
+    color: #fff;
+    margin-right: 5px;
+    font-size: 13px;
+    text-decoration: none;
 }
 
-button:hover {
-    background-color: #e60000;
+.action-links .edit {
+    background-color: #2196f3;
+}
+
+.action-links .edit:hover {
+    background-color: #0d6efd;
+}
+
+.action-links .delete {
+    background-color: #e63946;
+}
+
+.action-links .delete:hover {
+    background-color: #b91c1c;
+}
+
+/* --- RESPONSIVE DESIGN --- */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+
+    table th, table td {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    .btn {
+        display: block;
+        width: 100%;
+        text-align: center;
+        margin-bottom: 10px;
+    }
 }
